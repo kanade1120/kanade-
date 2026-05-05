@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanade | @kanade202507</title>
+    <meta name="description" content="Kanade (@kanade202507) の公式ホームページ">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #3b82f6;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --hover-glow: rgba(59, 130, 246, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 2rem;
+        }
+
+        /* Animated Background */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(to bottom right, #020617, #0f172a);
+        }
+
+        .shape {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s infinite alternate;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: #3b82f6;
+            top: -10%;
+            left: -10%;
+            border-radius: 50%;
+        }
+
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background: #8b5cf6;
+            bottom: -20%;
+            right: -10%;
+            border-radius: 50%;
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            width: 300px;
+            height: 300px;
+            background: #06b6d4;
+            top: 40%;
+            left: 60%;
+            border-radius: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(50px, 50px) rotate(180deg); }
+            100% { transform: translate(-50px, -50px) rotate(360deg); }
+        }
+
+        /* Profile Container */
+        .profile-container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeUp 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Avatar */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #3b82f6, #06b6d4, #8b5cf6);
+            background-size: 200% 200%;
+            padding: 4px;
+            position: relative;
+            animation: gradientMove 5s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .avatar img, .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #fff;
+            object-fit: cover;
+            border: 4px solid var(--card-bg);
+        }
+
+        /* Info */
+        .name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .handle-link {
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .handle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .handle:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .bio {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        /* Links */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            padding: 1.1rem 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            font-size: 1.05rem;
+        }
+
+        .link-item:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 20px -10px var(--hover-glow);
+        }
+
+        .link-item i.icon-main {
+            font-size: 1.5rem;
+            margin-right: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .link-item.x-link:hover {
+            box-shadow: 0 10px 20px -10px rgba(255, 255, 255, 0.3);
+        }
+
+        .link-item .arrow {
+            margin-left: auto;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .link-item:hover .arrow {
+            opacity: 1;
+            transform: translateX(0);
+            color: #fff;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Staggered Animations for Links */
+        .link-item:nth-child(1) { animation: fadeLeft 0.5s ease-out 0.3s forwards; opacity: 0; }
+        .link-item:nth-child(2) { animation: fadeLeft 0.5s ease-out 0.4s forwards; opacity: 0; }
+        .link-item:nth-child(3) { animation: fadeLeft 0.5s ease-out 0.5s forwards; opacity: 0; }
+        .link-item:nth-child(4) { animation: fadeLeft 0.5s ease-out 0.6s forwards; opacity: 0; }
+
+        @keyframes fadeLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background Elements -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Main Profile Card -->
+    <div class="profile-container">
+        <!-- Avatar -->
+        <div class="avatar">
+            <div class="avatar-placeholder">
+                <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+        </div>
+
+        <!-- Name & Handle -->
+        <h1 class="name">Kanade</h1>
+        <a href="https://x.com/kanade202507" target="_blank" rel="noopener noreferrer" class="handle-link">
+            <div class="handle">
+                <i class="fa-brands fa-x-twitter"></i>
+                @kanade202507
+            </div>
+        </a>
+
+        <!-- Bio -->
+        <div class="bio" style="text-align: center; background: rgba(0, 0, 0, 0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 2.5rem; color: var(--text-primary); font-size: 1rem; line-height: 1.8;">
+            <h3 style="color: #fff; font-size: 1.3rem; margin-bottom: 1.2rem; font-weight: 800; letter-spacing: 0.1em;">自己紹介！</h3>
+            
+            <p style="margin-bottom: 1rem; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 1rem;">
+                <i class="fa-solid fa-mobile-screen" style="color: #8b5cf6; margin-right: 0.4rem;"></i>
+                <span style="display: inline-block;">ガジェットが</span><span style="display: inline-block;">本当に好きな</span><span style="display: inline-block;">中学生！</span>
+            </p>
+            
+            <p style="margin-bottom: 1rem; border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 1rem;">
+                <i class="fa-solid fa-laptop-code" style="color: #06b6d4; margin-right: 0.4rem;"></i>
+                <span style="display: inline-block;">パソコンは</span><span style="display: inline-block;">幼稚園の時から</span><span style="display: inline-block;">使ってます！</span>
+            </p>
+            
+            <div style="background: rgba(59, 130, 246, 0.1); padding: 1.2rem; border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.2);">
+                <p style="margin-bottom: 0.5rem;">
+                    <i class="fa-solid fa-comment-dots" style="color: #3b82f6; margin-right: 0.4rem; font-size: 1.1rem;"></i>
+                    <span style="display: inline-block;">Xでは言っていませんが、</span><span style="display: inline-block;">結構寂しがり屋なので、</span>
+                </p>
+                <p style="margin: 0; color: #60a5fa; font-weight: 700; font-size: 1.05rem;">
+                    <span style="display: inline-block;">たくさん関わりに</span><span style="display: inline-block;">来てほしいです！</span>
+                    <span style="display: inline-block;">DMも待ってます！</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="links-container">
+            <a href="https://x.com/kanade202507" target="_blank" rel="noopener noreferrer" class="link-item x-link">
+                <i class="fa-brands fa-x-twitter icon-main"></i>
+                <span>X (Twitter) を見る</span>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            &copy; 2026 Kanade. All rights reserved.
+        </div>
+    </div>
+
+</body>
+</html>
